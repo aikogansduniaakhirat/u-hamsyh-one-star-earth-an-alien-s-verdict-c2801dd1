@@ -1,6 +1,18 @@
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 
+/* Editorial alternatives rejected after gate verification:
+ * "The locals kept asking my occupation" is shorter, but loses the absurd
+ * intimacy of strangers demanding a livelihood within a minute of arrival.
+ * "Check-in required a job title" sharpens the hotel frame, but makes the
+ * grievance a literal desk policy rather than a planet-wide social ritual.
+ * "A planet-sized networking event" is punchier, but replaces the alien's
+ * customs-form comparison with a familiar human complaint and a stock joke.
+ * "Would not invade" adds an alien punchline, but abandons the disappointed
+ * tourist's hotel-review voice; "would not rebook" ends on the right verdict.
+ * Retain the tested 246-character review: specific grievance, alien contrast,
+ * restrained delivery, and a final refusal, without a third sentence.
+ */
 const review: string = "One star. The water was fine and gravity manageable, but every room I entered opened with what do you do for a living, asked by beings who had known me a minute, a customs form no other world makes a tourist fill in at the door; would not rebook.";
 const sentenceCount = (review.match(/[.!?](?= |$)/g) ?? []).length;
 const byteCount = Buffer.byteLength(review, "utf8");
